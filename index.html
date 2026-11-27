@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thabit Algodai — Self-taught Android developer from Yemen. Portfolio of Android apps, APIs and web projects.">
+  <title>Thabit Algodai | مطور أندرويد</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home"><span class="brand-mark">TA</span><span data-i18n="brand">ثابت القدعي</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#about" data-i18n="nav_about">عنّي</a>
+        <a href="#skills" data-i18n="nav_skills">مهاراتي</a>
+        <a href="#projects" data-i18n="nav_projects">مشاريعي</a>
+        <a href="#goals" data-i18n="nav_goals">أهدافي</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      </nav>
+      <div class="header-actions">
+        <button id="langToggle" class="toggle-btn" type="button" aria-label="Switch language">English</button>
+        <button id="themeToggle" class="toggle-btn" type="button" aria-label="Toggle theme"><span data-i18n="theme_dark">الوضع الداكن</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/199412134?v=4" alt="Thabit Algodai" width="160" height="160">
+        <p class="hero-eyebrow" data-i18n="hero_eyebrow">مرحباً، أنا</p>
+        <h1>Thabit Algodai</h1>
+        <p class="hero-title" data-i18n="hero_title">مطور أندرويد عصامي من اليمن</p>
+        <p class="hero-intro" data-i18n="hero_intro">أبني تطبيقات أندرويد حقيقية تحل مشاكل واقعية، باستخدام Java و Kotlin و Firebase، وأتعلم باستمرار لأصل إلى جودة إنتاجية احترافية.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects" data-i18n="hero_cta_projects">شاهد مشاريعي</a>
+          <a class="btn btn-outline" href="https://github.com/thabitalgodai" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/thabit-algodai-32141a235" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 data-i18n="about_title">عنّي</h2>
+        <p data-i18n="about_p1">أنا ثابت القدعي، مطور أندرويد عصامي من اليمن. تعلمت البرمجة بنفسي من خلال التوثيق والممارسة وبناء مشاريع حقيقية، وأحياناً أطوّر مباشرة من هاتفي.</p>
+        <p data-i18n="about_p2">أركز على بناء تطبيقات يستخدمها الناس فعلاً: تطبيقات حسابات ودفاتر، ولوحات تحكم، وواجهات برمجية، وبوتات ومواقع ويب. هدفي أن أبني تطبيقات بجودة إنتاجية وأن أعمل كمطور مستقل.</p>
+        <div class="about-facts">
+          <div class="fact"><strong data-i18n="fact_location_label">الموقع</strong><span data-i18n="fact_location">اليمن</span></div>
+          <div class="fact"><strong data-i18n="fact_focus_label">التركيز</strong><span data-i18n="fact_focus">تطبيقات أندرويد</span></div>
+          <div class="fact"><strong data-i18n="fact_path_label">المسار</strong><span data-i18n="fact_path">تعلم ذاتي</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="skills_title">مهاراتي</h2>
+        <h3 data-i18n="skills_languages">لغات البرمجة</h3>
+        <ul class="tags">
+          <li>Java</li><li>Kotlin</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>HTML</li><li>CSS</li>
+        </ul>
+        <h3 data-i18n="skills_android">أندرويد والبيانات</h3>
+        <ul class="tags">
+          <li>Android SDK</li><li>Firebase Realtime Database</li><li>SQLite</li><li>Material Design</li><li>RecyclerView</li>
+        </ul>
+        <h3 data-i18n="skills_tools">أدوات</h3>
+        <ul class="tags">
+          <li>Git</li><li>GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 data-i18n="projects_title">مشاريعي</h2>
+        <p class="section-intro" data-i18n="projects_intro">ستة مشاريع مختارة، من تطبيقات أندرويد إلى واجهات برمجية وبوتات ومواقع ويب.</p>
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <h3 data-i18n="p1_title">دفتر الحسابات / Hesabati</h3>
+            <p data-i18n="p1_desc">تطبيق أندرويد لدفتر الحسابات مع قاعدة بيانات Firebase Realtime Database.</p>
+            <ul class="tags tags-small"><li>Android</li><li>Java</li><li>Firebase</li></ul>
+            <a href="https://github.com/thabitalgodai/project_book" target="_blank" rel="noopener" data-i18n="project_repo">عرض المستودع على GitHub</a>
+          </article>
+
+          <article class="project-card">
+            <h3 data-i18n="p2_title">لوحة تحكم الأدمن</h3>
+            <p data-i18n="p2_desc">لوحة تحكم كاملة بلغة Kotlin لتطبيق دفتر الحسابات.</p>
+            <ul class="tags tags-small"><li>Kotlin</li><li>Android</li><li>Firebase</li></ul>
+            <a href="https://github.com/thabitalgodai/bok_admin-" target="_blank" rel="noopener" data-i18n="project_repo">عرض المستودع على GitHub</a>
+          </article>
+
+          <article class="project-card">
+            <h3 data-i18n="p3_title">Hesabati AI API</h3>
+            <p data-i18n="p3_desc">واجهة برمجية بلغة TypeScript لدعم تطبيق دفتر الحسابات بالذكاء الاصطناعي.</p>
+            <ul class="tags tags-small"><li>TypeScript</li><li>API</li></ul>
+            <a href="https://github.com/thabitalgodai/hesabati-ai-api" target="_blank" rel="noopener" data-i18n="project_repo">عرض المستودع على GitHub</a>
+          </article>
+
+          <article class="project-card">
+            <h3 data-i18n="p4_title">SiteLinks</h3>
+            <p data-i18n="p4_desc">موقع روابط بلغة TypeScript، يجمع روابطي في صفحة واحدة.</p>
+            <ul class="tags tags-small"><li>TypeScript</li><li>Web</li></ul>
+            <a href="https://github.com/thabitalgodai/SiteLinks" target="_blank" rel="noopener" data-i18n="project_repo">عرض المستودع على GitHub</a>
+            <a class="demo-link" href="https://thabitalgodai.github.io/SiteLinks/" target="_blank" rel="noopener" data-i18n="project_demo">عرض حي</a>
+          </article>
+
+          <article class="project-card">
+            <h3 data-i18n="p5_title">WazeefatyBot</h3>
+            <p data-i18n="p5_desc">بوت تيليجرام بلغة Python للبحث عن الوظائف.</p>
+            <ul class="tags tags-small"><li>Python</li><li>Telegram Bot</li></ul>
+            <a href="https://github.com/thabitalgodai/WazeefatyBot" target="_blank" rel="noopener" data-i18n="project_repo">عرض المستودع على GitHub</a>
+          </article>
+
+          <article class="project-card">
+            <h3 data-i18n="p6_title">متجر التطبيقات</h3>
+            <p data-i18n="p6_desc">مشروع ويب لمتجر تطبيقات، يعرض التطبيقات في واجهة منظمة.</p>
+            <ul class="tags tags-small"><li>Web</li><li>HTML</li><li>CSS</li></ul>
+            <a href="https://github.com/thabitalgodai/app_store_new" target="_blank" rel="noopener" data-i18n="project_repo">عرض المستودع على GitHub</a>
+            <a class="demo-link" href="https://app-store-new.vercel.app" target="_blank" rel="noopener" data-i18n="project_demo">عرض حي</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Goals -->
+    <section id="goals" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="goals_title">أهدافي وتركيزي الحالي</h2>
+        <ul class="goals-list">
+          <li data-i18n="goal1">بناء تطبيقات أندرويد بجودة إنتاجية.</li>
+          <li data-i18n="goal2">العمل كمطور مستقل (Freelance).</li>
+          <li data-i18n="goal3">تعلم معمارية أندرويد المتقدمة وتطوير محفظة أعمال مفتوحة المصدر.</li>
+          <li data-i18n="goal4">تحسين جودة الكود والأمان، مثل قواعد Firebase الآمنة.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 data-i18n="contact_title">تواصل معي</h2>
+        <p data-i18n="contact_intro">أفضل طريقة للتواصل معي هي عبر GitHub أو LinkedIn.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/thabitalgodai" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/thabit-algodai-32141a235" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span data-i18n="footer_text">صُنع بعناية بواسطة</span> Thabit Algodai · © 2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
