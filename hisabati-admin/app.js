@@ -26,8 +26,12 @@ function confirmModal(title, bodyHtml, okText="تأكيد"){
   $("modalTitle").textContent=title; $("modalBody").innerHTML=bodyHtml; $("modalOk").textContent=okText; $("modal").hidden=false;
   return new Promise(r=>modalResolve=r);
 }
-$("modalOk").onclick=()=>{$("modal").hidden=true;modalResolve&&modalResolve(true);};
-$("modalCancel").onclick=()=>{$("modal").hidden=true;modalResolve&&modalResolve(false);};
+function closeModal(v){$("modal").hidden=true;$("modalTitle").textContent="";$("modalBody").innerHTML="";const r=modalResolve;modalResolve=null;r&&r(v);}
+$("modal").hidden=true;
+$("modalOk").onclick=()=>closeModal(true);
+$("modalCancel").onclick=()=>closeModal(false);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeModal(false);});
 
 /* ---------- مصادقة ---------- */
 $("loginForm").addEventListener("submit", async e=>{
