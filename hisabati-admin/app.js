@@ -34,10 +34,29 @@ $("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal(fals
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeModal(false);});
 
 /* ---------- مصادقة ---------- */
+function authErrorMessage(err){
+  const code = (err && err.code) ? String(err.code) : "unknown";
+  const msgs = {
+    "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة، أو الحساب غير موجود في مشروع book-a2686. تأكد أن الحساب أُنشئ في Authentication داخل نفس المشروع، وأن كلمة المرور بلا مسافات زائدة.",
+    "auth/wrong-password":"كلمة المرور غير صحيحة لهذا الحساب في مشروع book-a2686.",
+    "auth/user-not-found":"لا يوجد حساب بهذا البريد في مشروع book-a2686. أنشئه من Firebase Console ← Authentication ← Users داخل نفس المشروع.",
+    "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+    "auth/user-disabled":"هذا الحساب معطّل في Firebase Authentication. فعّله من وحدة التحكم.",
+    "auth/operation-not-allowed":"تسجيل الدخول بالبريد وكلمة المرور غير مفعّل. فعّل Email/Password من Firebase Console ← Authentication ← Sign-in method.",
+    "auth/unauthorized-domain":"نطاق الموقع غير مصرح به. أضف thabitalgodai.github.io إلى Firebase Console ← Authentication ← Settings ← Authorized domains.",
+    "auth/api-key-not-valid":"مفتاح إعداد Firebase غير صالح للويب أو مقيّد بتطبيق أندرويد. سجّل تطبيق Web في إعدادات مشروع book-a2686 واستعمل إعداده العام، أو راجع قيود المفتاح في Google Cloud.",
+    "auth/requests-from-referer-are-blocked":"طلبات هذا النطاق محظورة بقيود مفتاح API. راجع قيود المفتاح في Google Cloud أو سجّل تطبيق Web في المشروع واستعمل إعداده.",
+    "auth/network-request-failed":"تعذر الاتصال بخادم Firebase. تحقق من الإنترنت وحاول مجدداً.",
+    "auth/too-many-requests":"محاولات كثيرة فاشلة، أوقف Firebase الدخول مؤقتاً. انتظر قليلاً ثم حاول.",
+    "auth/internal-error":"خطأ داخلي من Firebase. حاول مجدداً، وإن تكرر أرسل رمز الخطأ الظاهر للمطور."
+  };
+  const base = msgs[code] || "تعذر تسجيل الدخول لسبب غير متوقع. أرسل رمز الخطأ الظاهر للمطور.";
+  return base + " (رمز الخطأ: " + code + ")";
+}
 $("loginForm").addEventListener("submit", async e=>{
   e.preventDefault(); $("loginError").textContent=""; $("loginBtn").disabled=true; $("loginBtn").textContent="جارٍ الدخول…";
   try{ await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value); }
-  catch(err){ $("loginError").textContent="تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور."; }
+  catch(err){ console.error("login error code:", err && err.code); $("loginError").textContent=authErrorMessage(err); }
   $("loginBtn").disabled=false; $("loginBtn").textContent="تسجيل الدخول";
 });
 $("logoutBtn").onclick=()=>signOut(auth);
@@ -57,7 +76,8 @@ onAuthStateChanged(auth, async user=>{
     $("loginView").hidden=true; $("appView").hidden=false;
     startListeners();
   }catch(err){
-    $("loginError").textContent="تعذر التحقق من صلاحية الأدمن. حاول مجدداً.";
+    console.error("admin check error code:", err && err.code);
+    $("loginError").textContent="تم الدخول لكن تعذر التحقق من صلاحية الأدمن في admins. تأكد أن admins/{uid}=true بمعرف نفس الحساب. (رمز الخطأ: "+((err&&err.code)||"unknown")+")";
     await signOut(auth);
   }
 });
