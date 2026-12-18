@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساباتي — لوحة الإدارة المؤقتة</title>
+<meta name="description" content="لوحة إدارة ويب مؤقتة لتطبيق حساباتي أثناء التطوير">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231e3a8a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif' font-weight='bold'>ح</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('admen-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="brand"><span class="brand-mark">ح</span><div><h1>حساباتي</h1><p>لوحة الإدارة المؤقتة</p></div></div>
+    <form id="loginForm" autocomplete="on">
+      <label>البريد الإلكتروني<input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@example.com"></label>
+      <label>كلمة المرور<input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <button class="btn primary big" type="submit" id="loginBtn">تسجيل الدخول</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+    <p class="hint">الدخول لحساب أدمن مسجل في <code>admins/{uid}</code> أو يحمل claim أدمن فقط. لا إنشاء حسابات من هنا.</p>
+    <div class="warn">تنبيه أمان: قواعد Firebase المنشورة حالياً مفتوحة حسب تحذيرات Firebase، فهذه اللوحة لا تجعل البيانات آمنة وحدها. نشر القواعد الجديدة قرار مستقل لاحق.</div>
+  </div>
+</section>
+
+<!-- التطبيق -->
+<div id="appView" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">ح</span><div><h1>حساباتي</h1><p>إدارة مؤقتة</p></div></div>
+    <nav id="nav">
+      <button data-view="dashboard" class="active">لوحة المؤشرات</button>
+      <button data-view="users">المستخدمون</button>
+      <button data-view="requests">طلبات الاشتراك <span id="pendingBadge" class="badge" hidden></span></button>
+      <button data-view="plans">خطط الاشتراك</button>
+      <button data-view="teams">الفرق والصلاحيات</button>
+      <button data-view="logs">السجلات</button>
+      <button data-view="update">تحديث التطبيق</button>
+      <button data-view="notify">الإشعارات</button>
+    </nav>
+    <div class="side-foot">
+      <div id="adminInfo" class="admin-info"></div>
+      <button id="themeBtn" class="btn ghost">الوضع الليلي</button>
+      <button id="logoutBtn" class="btn danger-ghost">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn" aria-label="القائمة">☰</button>
+      <h2 id="viewTitle">لوحة المؤشرات</h2>
+      <span id="connState" class="conn">جارٍ الاتصال…</span>
+    </header>
+    <div class="warn slim">قواعد Firebase المنشورة حالياً مفتوحة؛ اللوحة للاستخدام المؤقت أثناء التطوير ولا تغني عن نشر القواعد الجديدة بموافقة مستقلة.</div>
+
+    <section id="view-dashboard" class="view">
+      <div class="cards" id="statCards"></div>
+      <div class="panel"><h3>أحدث طلبات الاشتراك المعلقة</h3><div id="dashRequests"></div></div>
+    </section>
+
+    <section id="view-users" class="view" hidden>
+      <div class="toolbar"><input id="userSearch" type="search" placeholder="بحث بالاسم أو البريد أو UID…"><select id="userFilter"><option value="">كل الحالات</option><option value="active">مشترك فعال</option><option value="inactive">غير مشترك</option><option value="blocked">محظور</option><option value="team">في فريق</option></select></div>
+      <div class="panel table-wrap"><table id="usersTable"></table></div>
+    </section>
+
+    <section id="view-requests" class="view" hidden>
+      <div class="toolbar"><select id="reqFilter"><option value="pending">المعلقة</option><option value="">الكل</option><option value="approved">المقبولة</option><option value="rejected">المرفوضة</option></select></div>
+      <div class="panel table-wrap"><table id="requestsTable"></table></div>
+    </section>
+
+    <section id="view-plans" class="view" hidden>
+      <div class="toolbar"><button class="btn primary" id="addPlanBtn">إضافة خطة</button></div>
+      <div class="cards" id="planCards"></div>
+    </section>
+
+    <section id="view-teams" class="view" hidden>
+      <div class="toolbar"><input id="teamSearch" type="search" placeholder="بحث برمز الفريق أو اسم المدير…"></div>
+      <div id="teamList"></div>
+    </section>
+
+    <section id="view-logs" class="view" hidden>
+      <div class="panel table-wrap"><table id="logsTable"></table></div>
+    </section>
+
+    <section id="view-update" class="view" hidden>
+      <div class="panel"><h3>بيانات تحديث التطبيق (thdith/current)</h3><div id="updateInfo"></div>
+      <form id="updateForm" class="grid-form">
+        <label>رقم الإصدار versionCode<input id="updCode"></label>
+        <label>اسم الإصدار versionName<input id="updName"></label>
+        <label>رابط التحميل url<input id="updUrl" type="url" placeholder="https://…"></label>
+        <label>رسالة التحديث message<input id="updMsg"></label>
+        <button class="btn primary" type="submit">حفظ التحديث</button>
+      </form></div>
+    </section>
+
+    <section id="view-notify" class="view" hidden>
+      <div class="panel"><h3>إشعارات FCM</h3>
+      <p>إرسال الإشعارات لا ينفذ من هذه الواجهة، لأن مفتاح خادم الإشعارات لا يجوز تضمينه في كود ويب عام. الإرسال الآمن يحتاج خادماً وسيطاً يتحقق من هوية الأدمن ثم يستعمل المفتاح من متغيرات بيئة الخادم فقط.</p>
+      <p id="deviceCount"></p></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true">
+  <h3 id="modalTitle"></h3><div id="modalBody"></div>
+  <div class="modal-actions"><button id="modalCancel" class="btn ghost">إلغاء</button><button id="modalOk" class="btn primary">تأكيد</button></div>
+</div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
